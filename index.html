@@ -1,0 +1,65 @@
+<script>
+  // Abstract Class
+class Vehicle {
+    constructor(type) {
+        if (this.constructor === Vehicle) {
+            throw new Error("Abstract classes cannot be instantiated.");
+        }
+        this.type = type;
+    }
+
+    // Abstract method
+    startEngine() {
+        throw new Error("Abstract method 'startEngine' must be implemented by subclass.");
+    }
+}
+
+// Subclass (Concrete Implementation)
+class Car extends Vehicle {
+    startEngine() {
+        console.log(`${this.type} engine started: Vroom Vroom!`);
+    }
+}
+
+// Subclass (Concrete Implementation)
+class Bike extends Vehicle {
+    startEngine() {
+        console.log(`${this.type} engine started: Brr Brr!`);
+    }
+}
+
+// Instantiate objects
+const myCar = new Car("Car");
+myCar.startEngine();
+
+const myBike = new Bike("Bike");
+myBike.startEngine();
+
+
+// Interface-like check function
+class Flyable {
+    fly() {
+        throw new Error("Method 'fly' must be implemented.");
+    }
+}
+
+class Bird extends Flyable {
+    fly() {
+        console.log("The bird is flying.");
+    }
+}
+
+class Plane extends Flyable {
+    fly() {
+        console.log("The plane is flying.");
+    }
+}
+
+// Test instances
+const myBird = new Bird();
+myBird.fly();
+
+const myPlane = new Plane();
+myPlane.fly();
+
+</script>
